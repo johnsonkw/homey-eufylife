@@ -1,5 +1,5 @@
 {
-  "name": "ai.stax.eufylife",
+  "name": "johnsonkw.eufylife",
   "version": "1.0.0",
   "main": "app.js",
   "description": "Connect your eufy smart scale to Homey: weight and body composition with flow triggers.",
