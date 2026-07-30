@@ -1,0 +1,11 @@
+{
+  "type": "number",
+  "title": { "en": "Body Age" },
+  "units": { "en": "yr" },
+  "decimals": 0,
+  "insights": true,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capability_icons/age.svg"
+}

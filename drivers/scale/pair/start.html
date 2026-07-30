@@ -1,0 +1,256 @@
+<style>
+  html {
+    color-scheme: light dark;
+  }
+  :root {
+    --eufy-accent: #00a7e1;
+    --eufy-accent-dark: #0089b8;
+    --eufy-ink: #10181c;
+    --eufy-text: #1c2428;
+    --eufy-text-soft: #5c6a72;
+    --eufy-card: #ffffff;
+    --eufy-card-border: #e4e9eb;
+    --eufy-field: #f2f5f6;
+    --eufy-field-border: #d8e0e3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --eufy-ink: #f2f6f7;
+      --eufy-text: #ecf0f1;
+      --eufy-text-soft: #9aa8ad;
+      --eufy-card: #1a2226;
+      --eufy-card-border: #2a353a;
+      --eufy-field: #12191c;
+      --eufy-field-border: #334046;
+    }
+  }
+
+  .eufy-setup {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--eufy-text);
+    max-width: 420px;
+    margin: 0 auto;
+    padding-bottom: 16px;
+  }
+
+  .eufy-hero {
+    text-align: center;
+    padding: 8px 0 20px;
+  }
+  .eufy-hero svg {
+    width: 56px;
+    height: 56px;
+    display: block;
+    margin: 0 auto 12px;
+  }
+  .eufy-hero h1 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--eufy-ink);
+  }
+  .eufy-hero p {
+    margin: 0 auto;
+    max-width: 320px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--eufy-text-soft);
+  }
+
+  .eufy-card {
+    background: var(--eufy-card);
+    border: 1px solid var(--eufy-card-border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 3px rgba(16, 24, 28, 0.06);
+  }
+  .eufy-card p {
+    margin: 0 0 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--eufy-text-soft);
+  }
+
+  .eufy-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--eufy-text-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0 0 6px;
+  }
+  .eufy-input {
+    width: 100%;
+    box-sizing: border-box;
+    /* !important + text-fill-color: Homey's webview injects its own input
+       styling, which otherwise leaves dark text on dark fields. */
+    background: var(--eufy-field) !important;
+    border: 1px solid var(--eufy-field-border);
+    border-radius: 10px;
+    color: var(--eufy-text) !important;
+    -webkit-text-fill-color: var(--eufy-text);
+    caret-color: var(--eufy-accent);
+    font: inherit;
+    font-size: 14px;
+    padding: 11px 12px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .eufy-input::placeholder {
+    color: var(--eufy-text-soft);
+    -webkit-text-fill-color: var(--eufy-text-soft);
+    opacity: 0.7;
+  }
+  .eufy-input:focus {
+    border-color: var(--eufy-accent);
+    box-shadow: 0 0 0 3px rgba(0, 167, 225, 0.18);
+  }
+  .eufy-form-group {
+    margin-bottom: 12px;
+  }
+  .eufy-form-group:last-child {
+    margin-bottom: 0;
+  }
+
+  .eufy-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--eufy-accent);
+    color: #fff;
+    transition: background 0.15s ease, opacity 0.15s ease;
+  }
+  .eufy-btn:active {
+    background: var(--eufy-accent-dark);
+  }
+  .eufy-btn:disabled {
+    opacity: 0.75;
+    cursor: default;
+  }
+
+  .eufy-note {
+    margin: 14px 4px 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--eufy-text-soft);
+    text-align: center;
+  }
+
+  .eufy-spinner {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #fff;
+    animation: eufy-spin 0.8s linear infinite;
+    display: none;
+  }
+  .eufy-btn.busy .eufy-spinner {
+    display: inline-block;
+  }
+  @keyframes eufy-spin {
+    to { transform: rotate(360deg); }
+  }
+</style>
+
+<div class="eufy-setup">
+
+  <div class="eufy-hero">
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="18" y="14" width="64" height="72" rx="14" stroke="#00a7e1" stroke-width="7" />
+      <path d="M35 34 a19 19 0 0 1 30 0" stroke="#00a7e1" stroke-width="7" stroke-linecap="round" />
+      <line x1="50" y1="34" x2="56" y2="26" stroke="#00a7e1" stroke-width="5" stroke-linecap="round" />
+    </svg>
+    <h1>Connect EufyLife</h1>
+    <p>Log in with the same account you use in the EufyLife app. Homey will then track weigh-ins for every profile on the account.</p>
+  </div>
+
+  <div class="eufy-card">
+    <div class="eufy-form-group">
+      <label class="eufy-label" for="email">Email</label>
+      <input class="eufy-input" id="email" type="email" autocomplete="username" placeholder="you@example.com" />
+    </div>
+    <div class="eufy-form-group">
+      <label class="eufy-label" for="password">Password</label>
+      <input class="eufy-input" id="password" type="password" autocomplete="current-password" placeholder="••••••••••••" />
+    </div>
+  </div>
+
+  <button id="login" class="eufy-btn">
+    <span class="eufy-spinner"></span>
+    <span id="login-label">Log in</span>
+  </button>
+
+  <p class="eufy-note">
+    Your credentials are stored only on your Homey and used to talk to the
+    EufyLife cloud. This app uses an unofficial API and is not affiliated with eufy/Anker.
+  </p>
+
+</div>
+
+<script type="application/javascript">
+  Homey.setTitle('EufyLife');
+
+  var emailEl = document.getElementById('email');
+  var passwordEl = document.getElementById('password');
+  var loginBtn = document.getElementById('login');
+  var loginLabelEl = document.getElementById('login-label');
+
+  function setBusy(busy, label) {
+    loginBtn.disabled = busy;
+    loginBtn.classList.toggle('busy', busy);
+    loginLabelEl.textContent = label;
+  }
+
+  // Prefill the previously used email (pair after repair, or second profile).
+  Homey.emit('get_email')
+    .then(function (email) {
+      if (email) emailEl.value = email;
+    })
+    .catch(function () {});
+
+  Homey.on('logged_in', function () {
+    Homey.showView('list_devices');
+  });
+
+  Homey.on('repair_done', function () {
+    Homey.done();
+  });
+
+  Homey.on('login_error', function (message) {
+    Homey.alert(message || 'Login failed', 'error');
+    setBusy(false, 'Log in');
+  });
+
+  loginBtn.addEventListener('click', function () {
+    var email = emailEl.value.trim();
+    var password = passwordEl.value;
+    if (!email || !password) {
+      Homey.alert('Please enter both your email address and password.', 'error');
+      return;
+    }
+    setBusy(true, 'Logging in…');
+    Homey.emit('login', { email: email, password: password })
+      .catch(function (err) {
+        Homey.alert((err && err.message) || 'Login failed', 'error');
+        setBusy(false, 'Log in');
+      });
+  });
+
+  passwordEl.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter') loginBtn.click();
+  });
+</script>

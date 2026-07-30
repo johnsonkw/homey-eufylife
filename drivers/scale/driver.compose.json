@@ -1,0 +1,76 @@
+{
+  "name": { "en": "Smart Scale" },
+  "class": "sensor",
+  "capabilities": [
+    "weight",
+    "bmi",
+    "body_fat",
+    "muscle_mass",
+    "body_water",
+    "bone_mass",
+    "bmr",
+    "visceral_fat",
+    "protein_ratio",
+    "body_age"
+  ],
+  "platforms": ["local"],
+  "connectivity": ["cloud"],
+  "images": {
+    "small": "/drivers/scale/assets/images/small.png",
+    "large": "/drivers/scale/assets/images/large.png",
+    "xlarge": "/drivers/scale/assets/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "start"
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": { "next": "add_devices" }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "repair": [
+    {
+      "id": "start"
+    }
+  ],
+  "settings": [
+    {
+      "type": "group",
+      "label": { "en": "Connection" },
+      "children": [
+        {
+          "id": "poll_interval",
+          "type": "number",
+          "label": { "en": "Poll interval (minutes)" },
+          "hint": { "en": "How often to fetch new weigh-ins from the EufyLife cloud." },
+          "value": 5,
+          "min": 1,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "label": { "en": "Display" },
+      "children": [
+        {
+          "id": "weight_unit",
+          "type": "dropdown",
+          "label": { "en": "Weight unit" },
+          "hint": { "en": "Unit used for weight, muscle mass and bone mass, including flow tokens. Changing it mid-history makes Insights graphs jump." },
+          "value": "kg",
+          "values": [
+            { "id": "kg", "label": { "en": "Kilograms (kg)" } },
+            { "id": "lb", "label": { "en": "Pounds (lb)" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

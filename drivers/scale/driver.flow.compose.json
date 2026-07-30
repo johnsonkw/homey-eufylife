@@ -1,0 +1,112 @@
+{
+  "triggers": [
+    {
+      "id": "weigh_in_recorded",
+      "title": { "en": "New weigh-in recorded" },
+      "hint": { "en": "Triggers when a new measurement from the scale reaches the EufyLife cloud. Weights use the unit configured on the device." },
+      "tokens": [
+        { "name": "weight", "type": "number", "title": { "en": "Weight" }, "example": 75.2 },
+        { "name": "weight_change", "type": "number", "title": { "en": "Change vs previous" }, "example": -0.4 },
+        { "name": "unit", "type": "string", "title": { "en": "Unit" }, "example": { "en": "kg" } },
+        { "name": "bmi", "type": "number", "title": { "en": "BMI" }, "example": 23.4 },
+        { "name": "body_fat", "type": "number", "title": { "en": "Body fat %" }, "example": 21.5 },
+        { "name": "muscle_mass", "type": "number", "title": { "en": "Muscle mass" }, "example": 55.1 },
+        { "name": "body_water", "type": "number", "title": { "en": "Body water %" }, "example": 57.3 },
+        { "name": "bone_mass", "type": "number", "title": { "en": "Bone mass" }, "example": 3.1 },
+        { "name": "bmr", "type": "number", "title": { "en": "BMR (kcal)" }, "example": 1650 },
+        { "name": "visceral_fat", "type": "number", "title": { "en": "Visceral fat" }, "example": 7 },
+        { "name": "protein", "type": "number", "title": { "en": "Protein %" }, "example": 17.8 },
+        { "name": "body_age", "type": "number", "title": { "en": "Body age" }, "example": 32 }
+      ]
+    },
+    {
+      "id": "weight_dropped_below",
+      "title": { "en": "Weight dropped below..." },
+      "titleFormatted": { "en": "Weight dropped below [[threshold]]" },
+      "hint": { "en": "Triggers once when a weigh-in crosses below the threshold (in the device's weight unit)." },
+      "args": [
+        {
+          "name": "threshold",
+          "type": "number",
+          "min": 0,
+          "step": 0.1,
+          "placeholder": { "en": "75" }
+        }
+      ],
+      "tokens": [
+        { "name": "weight", "type": "number", "title": { "en": "Weight" }, "example": 74.8 }
+      ]
+    },
+    {
+      "id": "weight_rose_above",
+      "title": { "en": "Weight rose above..." },
+      "titleFormatted": { "en": "Weight rose above [[threshold]]" },
+      "hint": { "en": "Triggers once when a weigh-in crosses above the threshold (in the device's weight unit)." },
+      "args": [
+        {
+          "name": "threshold",
+          "type": "number",
+          "min": 0,
+          "step": 0.1,
+          "placeholder": { "en": "80" }
+        }
+      ],
+      "tokens": [
+        { "name": "weight", "type": "number", "title": { "en": "Weight" }, "example": 80.3 }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "weight_at_least",
+      "title": { "en": "Weight is !{{at least|below}}..." },
+      "titleFormatted": { "en": "Weight is !{{at least|below}} [[value]]" },
+      "args": [
+        {
+          "name": "value",
+          "type": "number",
+          "min": 0,
+          "step": 0.1,
+          "placeholder": { "en": "75" }
+        }
+      ]
+    },
+    {
+      "id": "body_fat_at_least",
+      "title": { "en": "Body fat is !{{at least|below}}..." },
+      "titleFormatted": { "en": "Body fat is !{{at least|below}} [[value]]%" },
+      "args": [
+        {
+          "name": "value",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "step": 0.1,
+          "placeholder": { "en": "20" }
+        }
+      ]
+    },
+    {
+      "id": "bmi_at_least",
+      "title": { "en": "BMI is !{{at least|below}}..." },
+      "titleFormatted": { "en": "BMI is !{{at least|below}} [[value]]" },
+      "args": [
+        {
+          "name": "value",
+          "type": "number",
+          "min": 0,
+          "max": 60,
+          "step": 0.1,
+          "placeholder": { "en": "25" }
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "refresh_data",
+      "title": { "en": "Refresh EufyLife data" },
+      "hint": { "en": "Fetch the latest weigh-ins from the EufyLife cloud immediately." }
+    }
+  ]
+}

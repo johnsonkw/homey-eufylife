@@ -1,0 +1,18 @@
+{
+  "name": "ai.stax.eufylife",
+  "version": "1.0.0",
+  "main": "app.js",
+  "description": "Connect your eufy smart scale to Homey: weight and body composition with flow triggers.",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@tsconfig/node18": "^18.2.4",
+    "@types/homey": "npm:homey-apps-sdk-v3-types@^0.3.6",
+    "@types/node": "^18.19.0",
+    "typescript": "^5.4.0"
+  }
+}

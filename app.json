@@ -1,0 +1,597 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "ai.stax.eufylife",
+  "version": "1.0.0",
+  "compatibility": ">=12.0.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "EufyLife"
+  },
+  "description": {
+    "en": "Track your eufy smart scale weigh-ins in Homey: weight, body fat, BMI and more."
+  },
+  "category": [
+    "internet"
+  ],
+  "permissions": [],
+  "brandColor": "#00a7e1",
+  "tags": {
+    "en": [
+      "eufy",
+      "eufylife",
+      "anker",
+      "smart scale",
+      "scale",
+      "weight",
+      "body fat",
+      "bmi",
+      "body composition",
+      "health",
+      "fitness"
+    ]
+  },
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Kyle Johnson",
+    "email": "kyle.johnson2719@gmail.com"
+  },
+  "support": "mailto:kyle.johnson2719@gmail.com",
+  "flow": {
+    "triggers": [
+      {
+        "id": "weigh_in_recorded",
+        "title": {
+          "en": "New weigh-in recorded"
+        },
+        "hint": {
+          "en": "Triggers when a new measurement from the scale reaches the EufyLife cloud. Weights use the unit configured on the device."
+        },
+        "tokens": [
+          {
+            "name": "weight",
+            "type": "number",
+            "title": {
+              "en": "Weight"
+            },
+            "example": 75.2
+          },
+          {
+            "name": "weight_change",
+            "type": "number",
+            "title": {
+              "en": "Change vs previous"
+            },
+            "example": -0.4
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "title": {
+              "en": "Unit"
+            },
+            "example": {
+              "en": "kg"
+            }
+          },
+          {
+            "name": "bmi",
+            "type": "number",
+            "title": {
+              "en": "BMI"
+            },
+            "example": 23.4
+          },
+          {
+            "name": "body_fat",
+            "type": "number",
+            "title": {
+              "en": "Body fat %"
+            },
+            "example": 21.5
+          },
+          {
+            "name": "muscle_mass",
+            "type": "number",
+            "title": {
+              "en": "Muscle mass"
+            },
+            "example": 55.1
+          },
+          {
+            "name": "body_water",
+            "type": "number",
+            "title": {
+              "en": "Body water %"
+            },
+            "example": 57.3
+          },
+          {
+            "name": "bone_mass",
+            "type": "number",
+            "title": {
+              "en": "Bone mass"
+            },
+            "example": 3.1
+          },
+          {
+            "name": "bmr",
+            "type": "number",
+            "title": {
+              "en": "BMR (kcal)"
+            },
+            "example": 1650
+          },
+          {
+            "name": "visceral_fat",
+            "type": "number",
+            "title": {
+              "en": "Visceral fat"
+            },
+            "example": 7
+          },
+          {
+            "name": "protein",
+            "type": "number",
+            "title": {
+              "en": "Protein %"
+            },
+            "example": 17.8
+          },
+          {
+            "name": "body_age",
+            "type": "number",
+            "title": {
+              "en": "Body age"
+            },
+            "example": 32
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=scale"
+          }
+        ]
+      },
+      {
+        "id": "weight_dropped_below",
+        "title": {
+          "en": "Weight dropped below..."
+        },
+        "titleFormatted": {
+          "en": "Weight dropped below [[threshold]]"
+        },
+        "hint": {
+          "en": "Triggers once when a weigh-in crosses below the threshold (in the device's weight unit)."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=scale"
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "min": 0,
+            "step": 0.1,
+            "placeholder": {
+              "en": "75"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "weight",
+            "type": "number",
+            "title": {
+              "en": "Weight"
+            },
+            "example": 74.8
+          }
+        ]
+      },
+      {
+        "id": "weight_rose_above",
+        "title": {
+          "en": "Weight rose above..."
+        },
+        "titleFormatted": {
+          "en": "Weight rose above [[threshold]]"
+        },
+        "hint": {
+          "en": "Triggers once when a weigh-in crosses above the threshold (in the device's weight unit)."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=scale"
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "min": 0,
+            "step": 0.1,
+            "placeholder": {
+              "en": "80"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "weight",
+            "type": "number",
+            "title": {
+              "en": "Weight"
+            },
+            "example": 80.3
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "weight_at_least",
+        "title": {
+          "en": "Weight is !{{at least|below}}..."
+        },
+        "titleFormatted": {
+          "en": "Weight is !{{at least|below}} [[value]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=scale"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "min": 0,
+            "step": 0.1,
+            "placeholder": {
+              "en": "75"
+            }
+          }
+        ]
+      },
+      {
+        "id": "body_fat_at_least",
+        "title": {
+          "en": "Body fat is !{{at least|below}}..."
+        },
+        "titleFormatted": {
+          "en": "Body fat is !{{at least|below}} [[value]]%"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=scale"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "min": 0,
+            "max": 100,
+            "step": 0.1,
+            "placeholder": {
+              "en": "20"
+            }
+          }
+        ]
+      },
+      {
+        "id": "bmi_at_least",
+        "title": {
+          "en": "BMI is !{{at least|below}}..."
+        },
+        "titleFormatted": {
+          "en": "BMI is !{{at least|below}} [[value]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=scale"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "min": 0,
+            "max": 60,
+            "step": 0.1,
+            "placeholder": {
+              "en": "25"
+            }
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "refresh_data",
+        "title": {
+          "en": "Refresh EufyLife data"
+        },
+        "hint": {
+          "en": "Fetch the latest weigh-ins from the EufyLife cloud immediately."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=scale"
+          }
+        ]
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "Smart Scale"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "weight",
+        "bmi",
+        "body_fat",
+        "muscle_mass",
+        "body_water",
+        "bone_mass",
+        "bmr",
+        "visceral_fat",
+        "protein_ratio",
+        "body_age"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/scale/assets/images/small.png",
+        "large": "/drivers/scale/assets/images/large.png",
+        "xlarge": "/drivers/scale/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "start"
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "repair": [
+        {
+          "id": "start"
+        }
+      ],
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Connection"
+          },
+          "children": [
+            {
+              "id": "poll_interval",
+              "type": "number",
+              "label": {
+                "en": "Poll interval (minutes)"
+              },
+              "hint": {
+                "en": "How often to fetch new weigh-ins from the EufyLife cloud."
+              },
+              "value": 5,
+              "min": 1,
+              "max": 60
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Display"
+          },
+          "children": [
+            {
+              "id": "weight_unit",
+              "type": "dropdown",
+              "label": {
+                "en": "Weight unit"
+              },
+              "hint": {
+                "en": "Unit used for weight, muscle mass and bone mass, including flow tokens. Changing it mid-history makes Insights graphs jump."
+              },
+              "value": "kg",
+              "values": [
+                {
+                  "id": "kg",
+                  "label": {
+                    "en": "Kilograms (kg)"
+                  }
+                },
+                {
+                  "id": "lb",
+                  "label": {
+                    "en": "Pounds (lb)"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "id": "scale"
+    }
+  ],
+  "capabilities": {
+    "bmi": {
+      "type": "number",
+      "title": {
+        "en": "BMI"
+      },
+      "units": {
+        "en": "kg/m²"
+      },
+      "decimals": 1,
+      "insights": true,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability_icons/bmi.svg"
+    },
+    "bmr": {
+      "type": "number",
+      "title": {
+        "en": "Basal Metabolic Rate"
+      },
+      "units": {
+        "en": "kcal"
+      },
+      "decimals": 0,
+      "insights": true,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability_icons/bmr.svg"
+    },
+    "body_age": {
+      "type": "number",
+      "title": {
+        "en": "Body Age"
+      },
+      "units": {
+        "en": "yr"
+      },
+      "decimals": 0,
+      "insights": true,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability_icons/age.svg"
+    },
+    "body_fat": {
+      "type": "number",
+      "title": {
+        "en": "Body Fat"
+      },
+      "units": {
+        "en": "%"
+      },
+      "decimals": 1,
+      "insights": true,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability_icons/body_fat.svg"
+    },
+    "body_water": {
+      "type": "number",
+      "title": {
+        "en": "Body Water"
+      },
+      "units": {
+        "en": "%"
+      },
+      "decimals": 1,
+      "insights": true,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability_icons/water.svg"
+    },
+    "bone_mass": {
+      "type": "number",
+      "title": {
+        "en": "Bone Mass"
+      },
+      "units": {
+        "en": "kg"
+      },
+      "decimals": 2,
+      "insights": true,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability_icons/bone.svg"
+    },
+    "muscle_mass": {
+      "type": "number",
+      "title": {
+        "en": "Muscle Mass"
+      },
+      "units": {
+        "en": "kg"
+      },
+      "decimals": 1,
+      "insights": true,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability_icons/muscle.svg"
+    },
+    "protein_ratio": {
+      "type": "number",
+      "title": {
+        "en": "Protein"
+      },
+      "units": {
+        "en": "%"
+      },
+      "decimals": 1,
+      "insights": true,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability_icons/protein.svg"
+    },
+    "visceral_fat": {
+      "type": "number",
+      "title": {
+        "en": "Visceral Fat"
+      },
+      "decimals": 1,
+      "insights": true,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability_icons/visceral.svg"
+    },
+    "weight": {
+      "type": "number",
+      "title": {
+        "en": "Weight"
+      },
+      "units": {
+        "en": "kg"
+      },
+      "decimals": 1,
+      "insights": true,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability_icons/weight.svg"
+    }
+  }
+}
